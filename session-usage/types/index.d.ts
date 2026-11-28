@@ -18,6 +18,16 @@ export type CacheState = {
 // The first reading of a usage window in its reset period, which a pace is measured from.
 export type PaceBase = { at: number; pct: number; last?: number; resetsAt?: string } // last: the latest reading's share
 
+// Codex's quota and credits from `codex app-server`; Fable quota and Claude API balance from CodexBar's CLI.
+export type CodexWindow = { percentUsed: number; windowMins?: number; resetsAt?: number } // resetsAt in milliseconds
+export type ExtrasReading = {
+  codex: CodexWindow[]
+  fable?: { percentUsed: number; resetsAt: number } // reset in milliseconds; absent without a usable CodexBar window
+  credits?: { unlimited: boolean; balance: number } // absent when Codex reports no credits
+  api?: { balance: number; currency: string; at?: number; expires?: string } // the Claude API balance: CodexBar's, else the saved reading (`at` = when it was read, in milliseconds; `expires` = ISO date the credit expires, from the saved reading)
+  openaiApi?: { balance: number; currency: string; at: number; expires?: string } // the OpenAI API balance from the saved reading (`expires` = ISO date the credit expires)
+}
+
 declare module 'claude-code' {
   interface PluginState {
     'session-usage': {
@@ -29,6 +39,8 @@ declare module 'claude-code' {
       warned: Record<string, number>
       pace: Record<string, PaceBase>
       expiryWarned: number
+      extras: ExtrasReading | null
+      extrasAt: number
     }
   }
 }
