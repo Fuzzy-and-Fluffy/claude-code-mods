@@ -24,6 +24,8 @@ Windows).
 
 Mods run in the Claude Code CLI and in the Code tab of the Claude desktop app.
 
+Before adding this source, run `claude plugin marketplace list` if you already use community mods. If `claude-code-mods` points to another author, adding this repository can replace that registration. Keep the two sources in separate profiles or give the other source a distinct local name first.
+
 All three in one line (Claude Code 2.1.309 or later; macOS, Linux or WSL):
 
 ```bash
@@ -40,15 +42,15 @@ Or one at a time:
 
 ```bash
 claude plugin marketplace add Fuzzy-and-Fluffy/claude-code-mods
-claude plugin install agent-watch@wondering-mods --config language=auto
-claude plugin install session-toolbar@wondering-mods --config language=auto
-claude plugin install session-usage@wondering-mods --config language=auto
+claude plugin install agent-watch@claude-code-mods --config language=auto
+claude plugin install session-toolbar@claude-code-mods --config language=auto
+claude plugin install session-usage@claude-code-mods --config language=auto
 ```
 
 `--config language=auto` stores the default language setting, so the install does not report it as
 unset; pass `--config language=zh` or `--config language=en` instead to force one. Then run
 `/reload-plugins` in a session, or restart the app. Update later with
-`claude plugin marketplace update wondering-mods` and `claude plugin update <name>@wondering-mods`.
+`claude plugin marketplace update claude-code-mods` and `claude plugin update <name>@claude-code-mods`.
 
 ## What they read and write
 
